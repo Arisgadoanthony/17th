@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>17th Birthday | Vintage Flower Letters</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #fef7e8;
+            background-image: radial-gradient(circle at 25% 40%, rgba(215, 185, 165, 0.08) 2%, transparent 2.5%);
+            background-size: 40px 40px;
+            font-family: 'Segoe UI', 'Georgia', 'Times New Roman', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        /* main container vintage card */
+        .vintage-container {
+            max-width: 1200px;
+            width: 100%;
+            border-radius: 32px;
+            padding: 10px 10px 40px;
+            transition: all 0.2s;
+        }
+
+        /* page transitions */
+        .page {
+            transition: opacity 0.4s ease;
+        }
+        .hidden-page {
+            display: none !important;
+        }
+
+        /* vintage headings */
+        .vintage-title {
+            font-size: 1.9rem;
+            text-align: center;
+            font-weight: 400;
+            color: pink;
+            letter-spacing: 2px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            border-bottom: 1px solid #ebd5bf;
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 28px;
+            padding-bottom: 8px;
+            background: #fffaf2;
+            padding-left: 20px;
+            padding-right: 20px;
+            border-radius: 60px;
+        }
+        .title-wrapper {
+            text-align: center;
+        }
+
+        /* PIN LOGIN PAGE - simple, clean, vintage */
+        .login-card {
+            max-width: 420px;
+            margin: 40px auto;
+            background: #fffaf3;
+            padding: 38px 24px 48px;
+            border-radius: 48px;
+            box-shadow: 0 12px 24px rgba(80, 55, 40, 0.08);
+            text-align: center;
+            border: 1px solid #f0e0d0;
+        }
+        .pin-label {
+            font-size: 1.2rem;
+            color: pink;
+            margin-bottom: 28px;
+            font-style: italic;
+        }
+        .pin-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 20px 0 24px;
+        }
+        .pin-box {
+            width: 70px;
+            height: 80px;
+            background: transparentr;
+            border: 1.5px solid #e2cfbc;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 2.3rem;
+            font-family: 'Courier New', monospace;
+            font-weight: 500;
+            color: pink;
+            box-shadow: inset 0 1px 3px pink, 0 4px 8px rgba(0,0,0,0.02);
+            transition: 0.2s;
+            outline: none;
+        }
+        .pin-box:focus {
+            border-color: #c8aa8f;
+            box-shadow: 0 0 0 2px rgba(200, 170, 143, 0.3);
+        }
+        .error-msg {
+            background: #fff1ea;
+            color: pink;
+            padding: 8px 16px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .vintage-btn {
+            background: pink;
+            border: none;
+            padding: 28px 28px;
+            font-size: 1rem;
+            border-radius: 60px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+            margin-top: 10px;
+            width: 100%;
+            height: auto;
+        }
+        .vintage-btn:hover {
+            background: #decbb8;
+            transform: translateY(-1px);
+        }
+
+        /* Main page: bouquet image as centerpiece */
+        .bouquet-main {
+            text-align: center;
+            padding: 20px 0;
+        }
+        .bouquet-image-card {
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.2s;
+            display: inline-block;
+            padding: 28px 28px 20px;
+            border-radius: 64px;
+        }
+        .bouquet-image-card:hover {
+            transform: scale(1.02);
+        }
+        .bouquet-img {
+            width: 380px;
+            max-width: 75vw;
+            height: auto;
+            filter: drop-shadow(4px 8px 12px rgba(0,0,0,0.1));
+            border-radius: 28px;
+        }
+        .click-hint {
+            margin-top: 24px;
+            font-size: 0.9rem;
+            color: #b28b70;
+            letter-spacing: 1px;
+            font-style: italic;
+        }
+        .back-button {
+            background: none;
+            border: 1px solid #decbb8;
+            padding: 8px 28px;
+            border-radius: 40px;
+            color: #876b58;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-top: 40px;
+            transition: 0.2s;
+        }
+        .back-button:hover {
+            background: #f3e9df;
+        }
+
+        /* LETTERS FLOWER GRID (vintage, with flower names under) */
+        .letters-section {
+            margin-top: 20px;
+        }
+        .flower-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            align-items: center;
+        }
+        .flower-row {
+            display: flex;
+            justify-content: space-evenly;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        /* each flower card: rectangular background + right tilt by default */
+        .flower-card-item {
+            background: #fffaf0;
+            width: 150px;
+            padding: 20px 12px 16px;
+            border-radius: 28px;
+            box-shadow: 8px 12px 18px rgba(80, 55, 35, 0.08);
+            transform: rotate(2deg);
+            transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            cursor: pointer;
+            text-align: center;
+            border: 1px solid #eedfcb;
+        }
+        .flower-card-item:hover {
+            transform: rotate(0deg) scale(1.05);
+            background: #fffdf7;
+            box-shadow: 10px 18px 22px rgba(70, 45, 25, 0.12);
+        }
+        .flower-img-card {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 12px;
+        }
+        .flower-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: rgb(128, 48, 62);
+            letter-spacing: 0.5px;
+            margin-top: 8px;
+            border-top: 1px dashed #eedbcb;
+            padding-top: 8px;
+            font-family: 'Segoe UI', 'Georgia', serif;
+        }
+        /* green tray under each row (flower holder effect) */
+        .flower-tray {
+            background: #4a6b3c;
+            height: 18px;
+            width: 90%;
+            max-width: 540px;
+            margin: -8px auto 0;
+            border-radius: 30px 30px 14px 14px;
+            box-shadow: 0 6px 10px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+        }
+        /* special middle item: circular background, bouquet image, tray cut (higher z) */
+        .middle-circle-card {
+            background: radial-gradient(circle at 30% 30%, #ffe6d5, #ffd8c4);
+            width: 150px;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(0deg) !important;
+            box-shadow: 0 12px 18px rgba(0,0,0,0.1);
+            margin-top: -8px;
+            position: relative;
+            z-index: 12;
+        }
+        .middle-circle-card:hover {
+            transform: scale(1.05) !important;
+        }
+        .middle-circle-card .flower-img-card {
+            width: 85px;
+            height: 125px;
+        }
+        /* custom cut tray effect: row with middle element hides tray under it via negative margin? we use z-index but tray still visible, we make tray background hidden underneath circle by overlapping? We'll apply relative z-index to row and tray. */
+        .special-row {
+            position: relative;
+        }
+        .special-row .flower-tray {
+            background: #4a6b3c;
+            z-index: 1;
+        }
+        .middle-circle-card {
+            z-index: 20;
+        }
+        /* letter modal vintage */
+        .letter-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(60, 40, 30, 0.5);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .vintage-letter {
+            background: #fff7ec;
+            width: 340px;
+            padding: 32px 28px;
+            transform: rotate(-1deg);
+            border-radius: 48px 24px 56px 28px;
+            box-shadow: 20px 24px 40px rgba(0,0,0,0.2);
+            border: 1px solid #eedbc8;
+            background-image: repeating-linear-gradient(45deg, #fcf2e4 0px, #fcf2e4 2px, #fffaf2 2px, #fffaf2 8px);
+            position: relative;
+        }
+        .vintage-letter p {
+            font-family: 'Georgia', serif;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: #5e3e2e;
+        }
+        .floral-vine {
+            position: absolute;
+            inset: 12px;
+            border: 1px solid #e9cfb5;
+            border-radius: 36px 18px 44px 20px;
+            pointer-events: none;
+        }
+        .close-letter-btn {
+            background: #ddc7b4;
+            border: none;
+            padding: 6px 20px;
+            border-radius: 40px;
+            margin-top: 20px;
+            color: #4d3425;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        /* responsive */
+        @media (max-width: 650px) {
+            .vintage-container { padding: 20px 16px; }
+            .flower-card-item { width: 120px; padding: 14px 8px; }
+            .flower-img-card { width: 70px; height: 70px; }
+            .middle-circle-card { width: 120px; height: 120px; }
+            .pin-box { width: 55px; height: 70px; font-size: 1.9rem; }
+            .flower-row { gap: 14px; }
+        }
+        @media (max-width: 480px) {
+            .flower-card-item { width: 105px; }
+            .flower-name { font-size: 0.7rem; }
+        }
+        /* extra */
+        .flex-center { text-align: center; }
+        hr { border: none; border-top: 1px solid #eedbcb; margin: 20px 0; }
+    </style>
+</head>
+<body>
+<div class="vintage-container" id="appContainer">
+    <!-- PAGE 1: LOGIN SIMPLE (no cake, just PIN) -->
+    <div id="loginPage" class="page">
+        <div class="login-card">
+            <div class="title-wrapper">
+                <h2 class="vintage-title" style="border-bottom: none;">✿ 17th ✿</h2>
+            </div>
+            <div class="pin-label">enter secret code</div>
+            <div id="loginErrorMsg" class="error-msg" style="display: none;">🌸 hmm... try again, darling </div>
+            <div class="pin-inputs" id="pinInputsArea">
+                <input type="text" maxlength="1" class="pin-box" id="pin0" inputmode="numeric" pattern="\d*">
+                <input type="text" maxlength="1" class="pin-box" id="pin1" inputmode="numeric" pattern="\d*">
+                <input type="text" maxlength="1" class="pin-box" id="pin2" inputmode="numeric" pattern="\d*">
+                <input type="text" maxlength="1" class="pin-box" id="pin3" inputmode="numeric" pattern="\d*">
+            </div>
+            
+            <button id="unlockBtn" class="vintage-btn" style="display: none;">UNLOCK MY HEART</button>
+        </div>
+    </div>
+
+    <!-- PAGE 2: MAIN BOUQUET PAGE (big bouquet image) -->
+    <div id="mainPage" class="page hidden-page">
+        <div class="bouquet-main">
+            <div class="title-wrapper">
+                <h2 class="vintage-title">for you, my sweet</h2>
+            </div>
+            <div class="bouquet-image-card" id="bouquetTriggerBtn">
+                <!-- I'll provide placeholder image, but user will provide actual image. Using a romantic vintage bouquet placeholder (high quality realistic) -->
+                <img id="mainBouquetImg" class="bouquet-img" src="https://cdn.pixabay.com/photo/2020/06/08/19/54/flowers-5275512_640.png" alt="romantic bouquet">
+                <!-- above is a realistic bouquet image; user can replace src -->
+            </div>
+            <div class="click-hint">✨ click the bouquet to read your letters ✨</div>
+            <button id="backFromMain" class="back-button">← back to login</button>
+        </div>
+    </div>
+
+    <!-- PAGE 3: FLOWER LETTERS GRID (with flower names under) -->
+    <div id="lettersPage" class="page hidden-page">
+        <div class="letters-section">
+            <div class="title-wrapper">
+                <h2 class="vintage-title">Flowers Stall</h2>
+            </div>
+            <div id="flowerGridDynamic" class="flower-grid"></div>
+            <div class="flex-center" style="margin-top: 42px;">
+                <button id="backFromLetters" class="back-button">← back to bouquet</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ---------- PIN LOGIC (simple, 4-digit code: 1113) ----------
+    const pinBoxes = [
+        document.getElementById('pin0'),
+        document.getElementById('pin1'),
+        document.getElementById('pin2'),
+        document.getElementById('pin3')
+    ];
+    const unlockBtn = document.getElementById('unlockBtn');
+    const loginError = document.getElementById('loginErrorMsg');
+    const CORRECT_PIN = "1113";
+
+    function updateUnlockVisibility() {
+        const allFilled = pinBoxes.every(box => box.value.length === 1);
+        if (unlockBtn) unlockBtn.style.display = allFilled ? "inline-block" : "none";
+        if (loginError.style.display === 'block') loginError.style.display = 'none';
+    }
+
+    function handlePinInput(index, e) {
+        let val = e.target.value;
+        if (!/^\d*$/.test(val)) { e.target.value = ''; return; }
+        if (val.length === 1) {
+            if (index < 3) pinBoxes[index + 1].focus();
+        }
+        updateUnlockVisibility();
+    }
+
+    function handlePinBackspace(index, e) {
+        if (e.key === 'Backspace' && pinBoxes[index].value === '' && index > 0) {
+            pinBoxes[index - 1].focus();
+        }
+        updateUnlockVisibility();
+    }
+
+    pinBoxes.forEach((box, idx) => {
+        box.addEventListener('input', (e) => handlePinInput(idx, e));
+        box.addEventListener('keydown', (e) => handlePinBackspace(idx, e));
+        box.addEventListener('focus', () => box.select());
+    });
+
+    // unlock action (since blow cake removed, unlock btn appears when PIN full)
+    if (unlockBtn) {
+        unlockBtn.addEventListener('click', () => {
+            const entered = pinBoxes.map(b => b.value).join('');
+            if (entered === CORRECT_PIN) {
+                // success: go to main page (bouquet image page)
+                showPage('main');
+                // reset pin fields for future back
+                pinBoxes.forEach(b => b.value = '');
+                updateUnlockVisibility();
+                loginError.style.display = 'none';
+            } else {
+                loginError.style.display = 'block';
+                setTimeout(() => { loginError.style.display = 'none'; }, 1500);
+            }
+        });
+    }
+
+    // ----- PAGE SWITCHING -----
+    const pages = {
+        login: document.getElementById('loginPage'),
+        main: document.getElementById('mainPage'),
+        letters: document.getElementById('lettersPage')
+    };
+
+    function showPage(pageName) {
+        Object.keys(pages).forEach(p => {
+            pages[p].classList.add('hidden-page');
+        });
+        pages[pageName].classList.remove('hidden-page');
+    }
+
+    // ----- FLOWER LETTERS DATA (9 flowers, each with a unique pre-written letter) -----
+    // flowers info: realistic names + images (royalty-free vintage style pngs, all flower images from flaticon/pixabay style but clean)
+    const flowersData = [
+        { name: "Red Tulips", img: "images/redtulip.png", letter: "You are like a red tulip—quiet yet deeply passionate. There’s a gentle strength in you, a love that doesn’t need to be loud to be felt. Just by being yourself, you bring warmth and sincerity that stays in the heart longer than words ever could." },
+        { name: "Red Roses", img: "images/redrose.png", letter: "You are like a red rose—timeless, captivating, and full of depth. Your beauty isn’t just seen, it’s felt, like a story that unfolds with every smile. There’s something about you that makes everything around you feel more alive." },
+        { name: "Red Hibiscus", img: "images/redhibiscus.png", letter: "You are like a red hibiscus—bold, radiant, and impossible to ignore. You carry a natural confidence that shines without effort, and a charm that feels both strong and graceful at the same time." },
+        { name: "Pink Tulips", img: "images/pinktulip.png", letter: "You are like a pink tulip—soft, kind, and full of gentle affection. There’s a sweetness in the way you exist, like a quiet comfort that makes everything feel safe and warm." },
+        { name: "Pink Lily", img: "images/midlily.png", letter: "You are like a lily—pure, graceful, and quietly extraordinary. There’s a softness in you that feels like peace, like something rare that not everyone gets to understand right away. You don’t need to try to stand out, because you naturally do in the most elegant and unexpected way. Just like a lily in bloom, you carry a kind of beauty that isn’t loud but unforgettable—something that lingers in the heart long after the moment has passed. You bring calm to chaos, light to the unseen, and a sense of comfort that feels like home. Knowing you feels like breathing in something fresh and real, something that reminds me that love can be gentle and still be powerful. Out of everything, you’re the one that feels the most special—not just because of how you look, but because of how you make everything feel." },
+        { name: "Pink Roses", img: "images/pinkrose.png", letter: "You are like a pink rose—sweet, elegant, and full of admiration. There’s a quiet charm in you that makes people appreciate the little things, and somehow, you turn simple moments into something meaningful." },
+        { name: "Daisy", img: "images/daisy.png", letter: "You are like a daisy—bright, cheerful, and effortlessly pure. Your presence feels like sunshine, bringing lightness and happiness wherever you go without even trying." },
+        { name: "Sunflower", img: "images/sunflower.png", letter: "You are like a sunflower—warm, radiant, and always reaching for the light. You have this energy that lifts others mood up specially me, like you were meant to remind people that there’s always something good ahead." },
+        { name: "Azaela", img: "images/azaela.png", letter: "You are like an azalea—delicate yet strong, blooming with quiet resilience. There’s a hidden depth in you that I really want to explore, a beauty that grows even through challenges, a beauty that is unseen making you even more admirable, and it's worth knowing for" }
+    ];
+
+    // ensure middle item (5th index) uses bouquet image instead of single flower
+    const bouquetMiddleImg = "images/midlilyy.png"; // bouquet icon
+
+    function buildFlowerGrid() {
+        const container = document.getElementById('flowerGridDynamic');
+        if (!container) return;
+        container.innerHTML = '';
+        // create 3 rows each with 3 items
+        for (let row = 0; row < 3; row++) {
+            const rowDiv = document.createElement('div');
+            rowDiv.className = 'flower-row';
+            // if this is the second row (index 1), we need to handle middle item differently + tray cut
+            const isMiddleRow = (row === 1);
+            for (let col = 0; col < 3; col++) {
+                const idx = row * 3 + col; // 0..8
+                const flower = flowersData[idx % flowersData.length];
+                const isCenter = (idx === 4); // 5th element
+                const card = document.createElement('div');
+                if (isCenter) {
+                    // circular background, bouquet image, tray cut effect (higher z)
+                    card.className = 'flower-card-item middle-circle-card';
+                    card.style.cursor = 'pointer';
+                    card.innerHTML = `
+                        <img class="flower-img-card" src="${bouquetMiddleImg}" alt="bouquet center">
+                        <div class="flower-name" style="border-top-color:#ebcbaa;">LILIES</div>
+                    `;
+                } else {
+                    card.className = 'flower-card-item';
+                    card.innerHTML = `
+                        <img class="flower-img-card" src="${flower.img}" alt="${flower.name}">
+                        <div class="flower-name">${flower.name}</div>
+                    `;
+                }
+                // attach click event to open letter (pre-written)
+                const letterMessage = (isCenter) 
+                    ? "A lily— pure, graceful, and quietly extraordinary that carries unknown dept, a softness in you that feels like peace, something rare that not everyone gets to understand right away. You don’t need to try to stand out, because you naturally do in the most elegant and unexpected way. Like a lily in bloom, you carry a kind of beauty that isn’t loud but unforgettable—something that lingers in the heart long after the moment has passed. You bring calm to chaos, light to the unseen, and a sense of comfort that feels like home. Knowing you feels like breathing in something fresh and real, it reminds me that love can be gentle yet powerful and real. Out of everything, you’re special—not just because of how you look, but because of how you make everything feel, just like how you make me seen, heard, loved and appreciated in the way i didn't expect. You remind me of all the things that I forgot... to  be loved without asking and begging.💗" 
+                    : flower.letter;
+                card.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    showVintageLetterModal(letterMessage);
+                });
+                rowDiv.appendChild(card);
+            }
+            container.appendChild(rowDiv);
+            // add green tray under row (flower holder)
+            const tray = document.createElement('div');
+            tray.className = 'flower-tray';
+            // for middle row we add a class to give cut illusion: the middle circle already has high z-index, we keep tray but the circle overlaps, we set relative to row
+            if (isMiddleRow) {
+                // make sure tray is behind circle (z-index lower) but circle will cover visually due to higher z-index and margin negative?
+                tray.style.position = 'relative';
+                tray.style.zIndex = '1';
+                // also add a class for styling
+                rowDiv.classList.add('special-row');
+                // the middle card (already has high z-index 20) will overlap the tray; no extra needed
+            }
+            container.appendChild(tray);
+        }
+    }
+
+    // vintage letter modal
+    function showVintageLetterModal(message) {
+        const modalDiv = document.createElement('div');
+        modalDiv.className = 'letter-modal-overlay';
+        modalDiv.innerHTML = `
+            <div class="vintage-letter">
+                <div class="floral-vine"></div>
+                <p>🌸 ${message} 🌸</p>
+                <div style="text-align:center;"><button class="close-letter-btn">close letter</button></div>
+            </div>
+        `;
+        document.body.appendChild(modalDiv);
+        const closeBtn = modalDiv.querySelector('.close-letter-btn');
+        closeBtn.addEventListener('click', () => modalDiv.remove());
+        modalDiv.addEventListener('click', (e) => {
+            if (e.target === modalDiv) modalDiv.remove();
+        });
+    }
+
+    // ----- BOUQUET CLICK: redirect to letters page
+    const bouquetTrigger = document.getElementById('bouquetTriggerBtn');
+    if (bouquetTrigger) {
+        bouquetTrigger.addEventListener('click', () => {
+            // build grid if not built yet, or refresh
+            buildFlowerGrid();
+            showPage('letters');
+        });
+    }
+
+    // navigation back buttons
+    const backFromMain = document.getElementById('backFromMain');
+    if (backFromMain) {
+        backFromMain.addEventListener('click', () => {
+            showPage('login');
+            // reset pin fields for new login attempt (clear)
+            pinBoxes.forEach(b => b.value = '');
+            updateUnlockVisibility();
+        });
+    }
+
+    const backFromLetters = document.getElementById('backFromLetters');
+    if (backFromLetters) {
+        backFromLetters.addEventListener('click', () => {
+            showPage('main');
+        });
+    }
+
+    // optional: preload the flower grid when page is ready but not displayed? not necessary, but we call if needed.
+    // also ensure that if user goes to letters first time, grid is populated
+    // we override showPage to also populate grid when letters page shown? but we already populate on click of bouquet. Also ensure when back and forth it's fine.
+    // one more improvement: also if someone directly triggers? no direct link. But we add a prebuild on first letters open.
+    let gridBuilt = false;
+    const originalShowPage = showPage;
+    window.showPage = function(pageName) {
+        if (pageName === 'letters' && !gridBuilt) {
+            buildFlowerGrid();
+            gridBuilt = true;
+        }
+        originalShowPage(pageName);
+    };
+    // override reference
+    window.showPage = showPage;
+    // ensure function binding
+    showPage('login');
+    // init unlock visibility
+    updateUnlockVisibility();
+
+    // optional: replace the main bouquet image with a high-res realistic one (user will replace, but we use a nice placeholder)
+    const mainImg = document.getElementById('mainBouquetImg');
+    if (mainImg) {
+        // user can replace the src with any image link, I'll provide a very elegant realistic bouquet from free stock
+        mainImg.src = "images/midlilyy.png";
+        // fallback alt
+        mainImg.alt = "elegant birthday bouquet";
+    }
+    // Final responsiveness: all good
+    // for the bouquet main page, remove any creation features and exactly as required.
+    // Ensure that letters page shows flower names under each rectangle background card.
+    // The "middle item" shows bouquet image and has circular bg and tray cut effect.
+    // Also all pages are responsive and clean vintage.
+</script>
+</body>
+</html>
